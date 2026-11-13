@@ -124,7 +124,16 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
     // --- OTP input handlers ---
     const handleOtpChange = (val: string, index: number) => {
         const digits = val.replace(/\D/g, "");
-        if (!digits) return;
+        // Allow empty string — this happens when the user deletes/backspaces
+        // the digit on mobile (crossing off) or via the keyboard.
+        if (digits === "" && val !== "") return; // non-empty but non-digit input: ignore
+        if (digits === "") {
+            // Field was cleared — blank it out and stay on the same field
+            const newOtp = [...otp];
+            newOtp[index] = "";
+            setOtp(newOtp);
+            return;
+        }
         // Multi-digit paste: distribute across fields starting at `index`
         if (digits.length > 1) {
             const newOtp = [...otp];
@@ -151,11 +160,19 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-        if (e.key === "Backspace" && !otp[index] && index > 0) {
-            document.getElementById(`otp-input-${index - 1}`)?.focus();
-            const newOtp = [...otp];
-            newOtp[index - 1] = "";
-            setOtp(newOtp);
+        if (e.key === "Backspace") {
+            if (otp[index]) {
+                // Field has a digit — clear it in place
+                const newOtp = [...otp];
+                newOtp[index] = "";
+                setOtp(newOtp);
+            } else if (index > 0) {
+                // Field is already empty — move to previous field and clear it
+                document.getElementById(`otp-input-${index - 1}`)?.focus();
+                const newOtp = [...otp];
+                newOtp[index - 1] = "";
+                setOtp(newOtp);
+            }
         }
     };
 

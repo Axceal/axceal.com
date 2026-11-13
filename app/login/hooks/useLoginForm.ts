@@ -189,7 +189,14 @@ export function useLoginForm() {
 
     const handleOtpChange = (index: number, value: string) => {
         const digits = value.replace(/\D/g, "");
-        if (!digits) return;
+        // Allow empty string — this happens when the user deletes/backspaces on mobile
+        if (digits === "" && value !== "") return; // non-empty but non-digit input: ignore
+        if (digits === "") {
+            const updated = [...otp];
+            updated[index] = "";
+            setOtp(updated);
+            return;
+        }
         // Multi-digit paste: distribute across fields starting at `index`
         if (digits.length > 1) {
             const updated = [...otp];
@@ -213,8 +220,17 @@ export function useLoginForm() {
     };
 
     const handleOtpKeyDown = (index: number, e: React.KeyboardEvent) => {
-        if (e.key === "Backspace" && !otp[index] && index > 0) {
-            setTimeout(() => document.getElementById(`login-otp-digit-${index - 1}`)?.focus(), 10);
+        if (e.key === "Backspace") {
+            if (otp[index]) {
+                const updated = [...otp];
+                updated[index] = "";
+                setOtp(updated);
+            } else if (index > 0) {
+                setTimeout(() => document.getElementById(`login-otp-digit-${index - 1}`)?.focus(), 10);
+                const updated = [...otp];
+                updated[index - 1] = "";
+                setOtp(updated);
+            }
         }
     };
 
