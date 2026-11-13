@@ -275,7 +275,7 @@ function LoginPageInner() {
                         text={
                             submitting
                                 ? isOtp ? "Logging in..." : "Verifying..."
-                                : isOtp ? "Login" : "Submit"
+                                : isOtp ? "Login" : "Verify"
                         }
                         weight="600"
                         height={16}

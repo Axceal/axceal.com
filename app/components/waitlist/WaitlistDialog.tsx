@@ -46,7 +46,7 @@ export function useWaitlistDialog(): WaitlistDialogContextValue {
 
 const BACKDROP = "fixed inset-0 z-[100] bg-black/40 flex items-center justify-center p-4";
 const PANEL = "relative z-10 flex flex-col items-stretch gap-[5px] w-[360px] max-w-[calc(100vw-3rem)] mx-auto";
-const FOOTER = "bg-[#ffffff] rounded-full p-[5px] flex items-center gap-4 w-full";
+const FOOTER = "bg-[#ffffff] rounded-full p-[2px] flex items-center gap-4 w-full";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 35 } as const;
 
@@ -231,9 +231,14 @@ function StatusDialog({ position, onOkay }: { position: number; onOkay: () => vo
         <button
           type="button"
           onClick={onOkay}
-          className="w-[120px] shrink-0 bg-transparent text-white rounded-full py-4.5 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-90 transition-opacity"
+          className="w-[120px] shrink-0 bg-transparent max-md:bg-[#0000f4] hover:bg-[#0000f4] rounded-full py-4.5 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center transition-colors group"
         >
-          <SvgText text="Okay" weight="600" height={16} className="text-[#0000f4]" />
+          <SvgText
+            text="Okay"
+            weight="600"
+            height={16}
+            className="text-[#0000f4] max-md:text-white group-hover:text-white transition-colors"
+          />
         </button>
       </div>
     </>
