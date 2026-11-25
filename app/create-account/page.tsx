@@ -255,7 +255,7 @@ function CreateAccountForm() {
                             id="create-account-submit"
                             type="submit"
                             disabled={submitting || verifyingOtp || (!otpVerified && otp.join("").length !== 4)}
-                            className="w-fit rounded-full px-10 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
+                            className="w-fit rounded-full px-8 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
                         >
                             <SvgText
                                 text={
