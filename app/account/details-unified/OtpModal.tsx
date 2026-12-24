@@ -197,7 +197,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Top Pill (Message) */}
-                <div className="bg-[#ffffff] rounded-full h-[60px] flex items-center justify-start pl-[15px] pr-[15px] w-[300px] sm:w-[320px]">
+                <div className="bg-[#ffffff] border-[2px] border-[#d9d9d9] rounded-full h-[60px] flex items-center justify-start pl-[15px] pr-[15px] w-[300px] sm:w-[320px]">
                     <SecuredDataIcon className="text-[#aaaaaa] w-[30px] h-[30px] shrink-0 mr-2" />
                     <div className="flex items-center">
                         <SvgText text="Code sent to " weight="600" height={16} className="text-[#1e1e1e] mr-1" />
@@ -206,7 +206,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                 </div>
 
                 {/* Main Modal */}
-                <Squircle borderRadius={20} smoothing={60} className="bg-[#ffffff] w-[300px] sm:w-[320px] pt-6 pb-6 px-6 flex flex-col gap-4">
+                <Squircle borderRadius={20} smoothing={60} borderColor="#d9d9d9" borderWidth={2} className="bg-[#ffffff] w-[300px] sm:w-[320px] pt-6 pb-6 px-6 flex flex-col gap-4">
                     <div className="flex justify-between items-center w-full px-1 h-[16px]">
                         <SvgText text="Verify Code" weight="600" height={16} className="text-[#aaaaaa]" />
                         <div className="flex items-center gap-1">
