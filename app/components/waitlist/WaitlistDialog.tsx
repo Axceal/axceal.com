@@ -46,7 +46,7 @@ export function useWaitlistDialog(): WaitlistDialogContextValue {
 
 const BACKDROP = "fixed inset-0 z-[100] bg-black/40 flex items-center justify-center p-4";
 const PANEL = "relative z-10 flex flex-col items-stretch gap-[5px] w-[360px] max-w-[calc(100vw-3rem)] mx-auto";
-const FOOTER = "bg-[#ffffff] rounded-full p-[2px] flex items-center gap-4 w-full";
+const FOOTER = "bg-[#ffffff] rounded-full border-[2px] border-[#d9d9d9] p-[2px] flex items-center gap-4 w-full";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 35 } as const;
 
