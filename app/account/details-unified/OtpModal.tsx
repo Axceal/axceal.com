@@ -200,7 +200,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                 <div className="bg-[#ffffff] rounded-full h-[60px] flex items-center justify-start pl-[15px] pr-[15px] w-[300px] sm:w-[320px]">
                     <SecuredDataIcon className="text-[#aaaaaa] w-[30px] h-[30px] shrink-0 mr-2" />
                     <div className="flex items-center">
-                        <SvgText text="4 Digit Code sent to " weight="600" height={16} className="text-[#1e1e1e] mr-1" />
+                        <SvgText text="Code sent to " weight="600" height={16} className="text-[#1e1e1e] mr-1" />
                         <SvgText text="Email" weight="600" height={16} className="text-[#0000f4]" />
                     </div>
                 </div>
