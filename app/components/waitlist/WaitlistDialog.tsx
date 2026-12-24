@@ -176,7 +176,7 @@ function JoinDialog({
       </div>
       <div className="mt-[5px]"></div>
 
-      <div className="flex items-center justify-between gap-3 max-md:gap-1.5 w-full px-[15px]">
+      <div className="flex items-center justify-between gap-3 max-md:gap-2 w-full px-[15px]">
         <button
           type="button"
           onClick={onCancel}
