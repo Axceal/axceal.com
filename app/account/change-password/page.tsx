@@ -87,7 +87,7 @@ export default function ChangePasswordPage() {
                             height={18}
                             align="center"
                             readOnly={otpVerified}
-                            className={`w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1 ${otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
+                            className={`w-full bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1 ${otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
                             onFocus={() => focusField("current")}
                             onBlur={blurField}
                             rightSlot={
@@ -143,6 +143,8 @@ export default function ChangePasswordPage() {
                                     <Squircle
                                         borderRadius={20}
                                         smoothing={60}
+                                        borderWidth={1.5}
+                                        borderColor="#d9d9d9"
                                         className="absolute inset-0 bg-[#f1f1f1] -z-10"
                                     />
                                     <div className="flex justify-between items-center w-full px-1 h-[16px]">
@@ -244,7 +246,7 @@ export default function ChangePasswordPage() {
                                         weight="500"
                                         height={18}
                                         align="center"
-                                        className="w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1"
+                                        className="w-full bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1"
                                         onFocus={() => focusField("password")}
                                         onBlur={blurField}
                                         rightSlot={
@@ -339,7 +341,7 @@ export default function ChangePasswordPage() {
                                 ? (verifyingOtp || otp.join("").length !== 4)
                                 : submitting
                     }
-                    className="w-fit rounded-full px-10 py-4 focus:outline-none mt-40 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
+                    className="w-fit rounded-full px-10 py-4 focus:outline-none mt-40 cursor-pointer flex justify-center group transition-colors border-[1.5px] border-[#d9d9d9] max-md:border-transparent hover:border-transparent active:border-[#d9d9d9] max-md:active:border-[#d9d9d9] disabled:border-[#d9d9d9] max-md:disabled:border-[#d9d9d9] disabled:hover:border-[#d9d9d9] max-md:disabled:hover:border-[#d9d9d9] bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
                 >
                     <SvgText
                         text={

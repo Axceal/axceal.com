@@ -151,7 +151,7 @@ function JoinDialog({
   }, []);
 
   return (
-    <Squircle borderRadius={20} smoothing={50} className="bg-[#ffffff] w-full flex flex-col items-center justify-between pt-8 pb-[15px] text-center gap-3">
+    <Squircle borderRadius={24} borderWidth={1.5} borderColor="#d9d9d9" smoothing={50} className="bg-[#ffffff] w-full flex flex-col items-center justify-between pt-8 pb-[15px] text-center gap-3">
       <div className="flex flex-col gap-5 items-center justify-center px-6 w-full">
         <SvgText
           text={"Join the queue by creating an\nAxceal Account"}
@@ -174,22 +174,21 @@ function JoinDialog({
           className="text-[#aaaaaa]"
         />
       </div>
+      <div className="mt-[5px]"></div>
 
-      <div className="flex relative items-center w-full px-[5px]">
+      <div className="flex items-center justify-between gap-3 w-full px-[15px]">
         <button
           type="button"
           onClick={onCancel}
-          className="w-[40%] bg-transparent rounded-full py-4.5 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-70 transition-opacity"
+          className="bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full px-7 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-70 transition-opacity"
         >
           <SvgText text="Cancel" weight="600" height={16} className="text-[#ff0000]" />
         </button>
-        <div className="absolute left-[40%] -translate-x-1/2 top-1/2 -translate-y-1/2 pointer-events-none">
-          <span className="block w-[10px] aspect-square rounded-full bg-[#aaaaaa]" aria-hidden />
-        </div>
+        <span className="block w-[10px] h-[10px] shrink-0 rounded-full bg-[#aaaaaa]" aria-hidden />
         <button
           type="button"
           onClick={onCreate}
-          className="w-[60%] py-4.5 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-90 transition-opacity"
+          className="flex-1 bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full px-6 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-90 transition-opacity"
         >
           <SvgText text="Create Account" weight="600" height={16} maxWidth={200} className="text-[#0000f4]" />
         </button>
@@ -201,7 +200,7 @@ function JoinDialog({
 function StatusDialog({ position, onOkay }: { position: number; onOkay: () => void }) {
   return (
     <>
-      <Squircle borderRadius={20} smoothing={50} className="bg-[#ffffff] w-full h-[160px] flex flex-col items-center justify-center gap-5 px-6 text-center">
+      <Squircle borderRadius={24} borderWidth={2} borderColor="#d9d9d9" smoothing={50} className="bg-[#ffffff] w-full h-[160px] flex flex-col items-center justify-center gap-5 px-6 text-center">
         <SvgText
           text={"Your Axceal account is already in the\nqueue"}
           weight="600"

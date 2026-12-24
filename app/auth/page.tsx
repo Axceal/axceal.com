@@ -25,7 +25,7 @@ function AuthChoiceContent() {
             <div className="flex flex-col items-center gap-[10px]">
 
                 {/* Squircle Rectangle */}
-                <Squircle borderRadius={20} smoothing={50} className="bg-[#f1f1f1] w-[320px] h-[380px] pt-[30px] px-[30px] pb-[40px] flex flex-col justify-between">
+                <Squircle borderRadius={20} smoothing={50} borderWidth={1.5} borderColor="#d9d9d9" className="bg-[#f1f1f1] w-[320px] h-[380px] pt-[30px] px-[30px] pb-[40px] flex flex-col justify-between">
                     {/* Header */}
                     <div className="flex items-center gap-3">
                         <AxcealLogo className="w-8 h-auto text-[#0000f4]" />

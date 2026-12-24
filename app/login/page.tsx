@@ -74,7 +74,7 @@ function LoginPageInner() {
                         align="center"
                         height={18}
                         readOnly={isOtp}
-                        className={`w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full px-8 py-4 transition-all ${isOtp ? "opacity-70" : ""}`}
+                        className={`w-full bg-[#f1f1f1] text-[#1e1e1e] border-[1.5px] border-[#d9d9d9] rounded-full px-8 py-4 transition-all ${isOtp ? "opacity-70" : ""}`}
                         onFocus={() => handleFocus("email")}
                         onBlur={handleBlur}
                     />
@@ -94,7 +94,7 @@ function LoginPageInner() {
                         align="center"
                         height={18}
                         readOnly={isOtp}
-                        className={`w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1 transition-all ${isOtp ? "opacity-70" : ""}`}
+                        className={`w-full bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] text-[#1e1e1e] rounded-full pl-8 pr-1 py-1 transition-all ${isOtp ? "opacity-70" : ""}`}
                         onFocus={() => handleFocus("password")}
                         onBlur={handleBlur}
                         rightSlot={
@@ -174,7 +174,7 @@ function LoginPageInner() {
                                 />
 
                                 <div ref={otpWrapRef} className="relative w-full pt-6 pb-6 px-6 flex flex-col gap-4">
-                                    <Squircle borderRadius={20} smoothing={60} className="absolute inset-0 bg-[#f1f1f1] -z-10" />
+                                    <Squircle borderRadius={20} smoothing={60} borderWidth={1.5} borderColor="#d9d9d9" className="absolute inset-0 bg-[#f1f1f1] -z-10" />
                                     <div className="flex justify-between items-center w-full px-1 h-[16px]">
                                         <SvgText text="Verify Code" weight="600" height={16} className="text-[#aaaaaa]" />
                                         <div className="flex items-center gap-1">
@@ -269,7 +269,7 @@ function LoginPageInner() {
                     id="login-submit"
                     type="submit"
                     disabled={submitting || (isOtp && otpCode.length !== 4)}
-                    className="w-fit mt-[50px] rounded-full px-10 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
+                    className="w-fit mt-[50px] rounded-full px-10 py-4.5 cursor-pointer flex justify-center group transition-colors border-[1.5px] border-[#d9d9d9] max-md:border-transparent hover:border-transparent active:border-[#d9d9d9] max-md:active:border-[#d9d9d9] disabled:border-[#d9d9d9] max-md:disabled:border-[#d9d9d9] disabled:hover:border-[#d9d9d9] max-md:disabled:hover:border-[#d9d9d9] bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1]  max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
                 >
                     <SvgText
                         text={

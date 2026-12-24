@@ -12,6 +12,10 @@ export interface SquircleProps {
      *   100 → maximum smoothing
      */
     smoothing?: number;
+    /** Optional stroke width in px rendered along the squircle path */
+    borderWidth?: number;
+    /** Optional stroke color rendered along the squircle path */
+    borderColor?: string;
     children?: React.ReactNode;
     className?: string;
     style?: React.CSSProperties;
@@ -26,6 +30,8 @@ export interface SquircleProps {
 export function Squircle({
     borderRadius = 24,
     smoothing = 60,
+    borderWidth,
+    borderColor,
     children,
     className = "",
     style,
@@ -51,32 +57,51 @@ export function Squircle({
         return () => ro.disconnect();
     }, []);
 
-    const clipPath = useMemo(() => {
+    const pathD = useMemo(() => {
         if (dims.w <= 0 || dims.h <= 0) return undefined;
         // Cap radius only when squircle arms would exceed the half-side budget.
         // arm length = (1 + smoothing) × radius; cap so arms ≤ halfMin.
         const halfMin = Math.min(dims.w, dims.h) / 2;
         const maxRadius = halfMin / (1 + smoothing / 100);
         const effectiveRadius = Math.min(borderRadius, maxRadius);
-        const d = getSvgPath({
+        return getSvgPath({
             width: dims.w,
             height: dims.h,
             cornerRadius: effectiveRadius,
             cornerSmoothing: smoothing / 100,
             preserveSmoothing: true,
         });
-        return `path("${d}")`;
     }, [dims, borderRadius, smoothing]);
+
+    const clipPath = pathD ? `path("${pathD}")` : undefined;
+    const hasBorder = !!borderColor && !!borderWidth && borderWidth > 0 && !!pathD;
+    const needsRelative = hasBorder && !/\b(absolute|fixed|relative|sticky)\b/.test(className);
 
     return (
         <Tag
             ref={ref}
             onClick={onClick}
             style={{ clipPath, ...style }}
-            className={className}
+            className={needsRelative ? `relative ${className}` : className}
             {...rest}
         >
             {children}
+            {hasBorder && (
+                <svg
+                    width={dims.w}
+                    height={dims.h}
+                    viewBox={`0 0 ${dims.w} ${dims.h}`}
+                    className="pointer-events-none absolute inset-0 w-full h-full"
+                    aria-hidden="true"
+                >
+                    <path
+                        d={pathD}
+                        fill="none"
+                        stroke={borderColor}
+                        strokeWidth={borderWidth * 2}
+                    />
+                </svg>
+            )}
         </Tag>
     );
 }

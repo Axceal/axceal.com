@@ -87,7 +87,7 @@ function CreateAccountForm() {
                             height={18}
                             align="center"
                             readOnly={otpVerified}
-                            className={`w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full pl-8 pr-[5px] py-1 transition-all ${otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
+                            className={`w-full bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] text-[#1e1e1e] rounded-full pl-8 pr-[5px] py-1 transition-all ${otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
                             onFocus={() => handleFocus("email")}
                             onBlur={handleBlur}
                             rightSlot={
@@ -137,7 +137,7 @@ function CreateAccountForm() {
 
                 {emailExists && (
                     <div className="w-full flex flex-col items-stretch gap-[10px] mt-2">
-                        <Squircle borderRadius={15} smoothing={50} className="w-full bg-[#f1f1f1] py-8 px-6 flex flex-col items-center gap-2">
+                        <Squircle borderRadius={16} borderWidth={1.5} borderColor="#d9d9d9" smoothing={50} className="w-full bg-[#f1f1f1] py-8 px-6 flex flex-col items-center gap-2">
                             <SvgText
                                 text="Account already exists for"
                                 weight="600"
@@ -255,7 +255,7 @@ function CreateAccountForm() {
                             id="create-account-submit"
                             type="submit"
                             disabled={submitting || verifyingOtp || (!otpVerified && otp.join("").length !== 4)}
-                            className="w-fit rounded-full px-8 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
+                            className="w-fit rounded-full px-8 py-4.5 cursor-pointer flex justify-center group transition-colors border-[1.5px] border-[#d9d9d9] max-md:border-transparent hover:border-transparent active:border-[#d9d9d9] max-md:active:border-[#d9d9d9] disabled:border-[#d9d9d9] max-md:disabled:border-[#d9d9d9] disabled:hover:border-[#d9d9d9] max-md:disabled:hover:border-[#d9d9d9] bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
                         >
                             <SvgText
                                 text={

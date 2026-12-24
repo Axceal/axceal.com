@@ -99,7 +99,7 @@ function ForgotPasswordForm() {
                             weight="500"
                             height={prefilled ? 14 : 18}
                             align="center"
-                            className={`w-full bg-[#f1f1f1] text-[#1e1e1e] rounded-full pl-8 pr-[5px] py-1 transition-all ${prefilled || otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
+                            className={`w-full bg-[#f1f1f1] text-[#1e1e1e] border-[1.5px] border-[#d9d9d9] rounded-full pl-8 pr-[5px] py-1 transition-all ${prefilled || otpVerified ? "opacity-60 cursor-not-allowed" : ""}`}
                             onFocus={() => handleFocus("email")}
                             onBlur={handleBlur}
                             rightSlot={
@@ -233,7 +233,7 @@ function ForgotPasswordForm() {
                             || (!prefilled && !otpVerified && otp.join("").length !== 4)
                             || (otpVerified && !formValid)
                         }
-                        className="w-fit rounded-full px-10 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
+                        className="w-fit rounded-full px-10 py-4.5 cursor-pointer flex justify-center group transition-colors bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#f1f1f1] max-md:active:bg-[#f1f1f1] disabled:bg-[#f1f1f1] max-md:disabled:bg-[#f1f1f1] disabled:hover:bg-[#f1f1f1] max-md:disabled:hover:bg-[#f1f1f1] disabled:cursor-not-allowed"
                     >
                         <SvgText
                             text={

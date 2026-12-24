@@ -28,7 +28,7 @@ export function ViewDetailsShell({ initial, phone: initialPhone }: { initial: Pr
                     </Link>
                     {/* Logo Circle */}
                     <div className="w-[50px] h-[50px] rounded-full bg-[#0000f4] flex items-center justify-center">
-                        <AxcealLogo className="w-[24px] h-auto text-white mt-0.5" />
+                        <AxcealLogo className="w-[24px] h-auto text-white" />
                     </div>
                 </div>
 
@@ -107,7 +107,7 @@ function DetailRow({ label, value, innerRef }: DetailRowProps) {
         <div
             ref={innerRef}
             onClick={() => router.push("/account/details-unified")}
-            className="relative w-full h-[50px] bg-[#f1f1f1] rounded-full flex items-center justify-center px-4 cursor-pointer"
+            className="relative w-full h-[50px] bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full flex items-center justify-center px-4 cursor-pointer"
         >
             {/* Left Icon (Absolute) */}
             <div className="absolute left-[12px] top-1/2 -translate-y-1/2 flex items-center justify-center w-[26px] h-[26px]">
