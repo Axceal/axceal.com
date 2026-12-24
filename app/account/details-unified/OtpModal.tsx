@@ -238,7 +238,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                         {[0, 1, 2, 3].map((i) => {
                             const isActive = focusedIndex === i || otp[i];
                             return (
-                                <div key={i} className={`w-[56px] h-[56px] rounded-full flex items-center justify-center bg-[#f1f1f1] ${isActive ? "border-[2px] border-[#0000f4]" : ""} overflow-hidden`}>
+                                <div key={i} className={`w-[56px] h-[56px] border-[1.5px] border-[#d9d9d9] rounded-full flex items-center justify-center bg-[#f1f1f1] ${isActive ? "border-[2px] border-[#0000f4]" : ""} overflow-hidden`}>
                                     <SvgInput
                                         id={`otp-input-${i}`}
                                         value={otp[i]}
@@ -270,7 +270,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                     type="button"
                     onClick={handleVerify}
                     disabled={verifying}
-                    className="w-[140px] h-[50px] rounded-full flex items-center justify-center transition-colors duration-250 group cursor-pointer bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#ffffff] max-md:active:bg-[#ffffff] disabled:bg-[#ffffff] max-md:disabled:bg-[#ffffff] disabled:hover:bg-[#ffffff] max-md:disabled:hover:bg-[#ffffff] disabled:cursor-not-allowed"
+                    className="w-[140px] h-[50px] rounded-full flex items-center justify-center transition-colors duration-250 group cursor-pointer border-[1.5px] border-[#d9d9d9] max-md:border-transparent hover:border-transparent active:border-[#d9d9d9] max-md:active:border-[#d9d9d9] disabled:border-[#d9d9d9] max-md:disabled:border-[#d9d9d9] disabled:hover:border-[#d9d9d9] max-md:disabled:hover:border-[#d9d9d9] bg-[#f1f1f1] max-md:bg-[#0000f4] hover:bg-[#0000f4] active:bg-[#ffffff] max-md:active:bg-[#ffffff] disabled:bg-[#ffffff] max-md:disabled:bg-[#ffffff] disabled:hover:bg-[#ffffff] max-md:disabled:hover:bg-[#ffffff] disabled:cursor-not-allowed"
                 >
                     <ViewDetailsSaveIcon className="transition-colors duration-250 w-[26px] h-[26px] text-[#f1f1f1] max-md:text-white group-hover:text-white group-active:text-[#f1f1f1] max-md:group-active:text-[#f1f1f1] group-disabled:text-[#f1f1f1] max-md:group-disabled:text-[#f1f1f1] group-disabled:group-hover:text-[#f1f1f1] max-md:group-disabled:group-hover:text-[#f1f1f1]" />
                 </button>
