@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ViewDetailsAddIcon } from "../../components/icons/action/ViewDetailsAddIcon";
-import { ViewDetailsSaveIcon } from "../../components/icons/action/ViewDetailsSaveIcon";
 import { AxcealLogo } from "../../components/icons/brand/AxcealLogo";
 import { BackIcon } from "../../components/icons/action/BackIcon";
 import { SvgText } from "../../components/text/SvgText";
@@ -109,14 +108,12 @@ function DetailRow({ label, value, innerRef }: DetailRowProps) {
             onClick={() => router.push("/account/details-unified")}
             className="relative w-full h-[50px] bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full flex items-center justify-center px-4 cursor-pointer"
         >
-            {/* Left Icon (Absolute) */}
-            <div className="absolute left-[12px] top-1/2 -translate-y-1/2 flex items-center justify-center w-[26px] h-[26px]">
-                {value ? (
-                    <ViewDetailsSaveIcon className="text-[#aaaaaa] w-[30px] h-[30px]" />
-                ) : (
+            {/* Left Icon (Absolute) — only shown when detail is missing */}
+            {!value && (
+                <div className="absolute left-[12px] top-1/2 -translate-y-1/2 flex items-center justify-center w-[26px] h-[26px]">
                     <ViewDetailsAddIcon className="text-[#aaaaaa] w-[30px] h-[30px]" />
-                )}
-            </div>
+                </div>
+            )}
 
             {/* Centered Content */}
             <div className="w-full">

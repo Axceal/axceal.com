@@ -182,7 +182,7 @@ function JoinDialog({
           onClick={onCancel}
           className="bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full px-7 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-70 transition-opacity"
         >
-          <SvgText text="Cancel" weight="600" height={16} className="text-[#ff0000]" />
+          <SvgText text="Wait" weight="600" height={16} className="text-[#ff0000]" />
         </button>
         <span className="block w-[10px] h-[10px] shrink-0 rounded-full bg-[#aaaaaa]" aria-hidden />
         <button

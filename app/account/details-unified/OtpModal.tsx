@@ -238,7 +238,7 @@ export function OtpModal({ onClose, onSuccess, phone, firstName, lastName, gende
                         {[0, 1, 2, 3].map((i) => {
                             const isActive = focusedIndex === i || otp[i];
                             return (
-                                <div key={i} className={`w-[56px] h-[56px] border-[1.5px] border-[#d9d9d9] rounded-full flex items-center justify-center bg-[#f1f1f1] ${isActive ? "border-[2px] border-[#0000f4]" : ""} overflow-hidden`}>
+                                <div key={i} className={`w-[56px] h-[56px] rounded-full flex items-center justify-center bg-[#f1f1f1] ${isActive ? "border-[2px] border-[#0000f4]" : "border-[1.5px] border-[#d9d9d9]"} overflow-hidden`}>
                                     <SvgInput
                                         id={`otp-input-${i}`}
                                         value={otp[i]}

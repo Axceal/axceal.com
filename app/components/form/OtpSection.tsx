@@ -125,7 +125,7 @@ export function OtpSection({
                                     <div
                                         key={`${otpKeyPrefix}-${i}`}
                                         onClick={() => !disabled && document.getElementById(`${otpIdPrefix}-${i}`)?.focus()}
-                                        className={`w-[56px] h-[56px] rounded-full bg-white flex items-center justify-center shrink-0 transition-all overflow-hidden ${disabled ? "cursor-not-allowed opacity-60" : "cursor-text"} ${isActive && !disabled ? "border-[2px] border-[#0000f4]" : ""}`}
+                                        className={`w-[56px] h-[56px] rounded-full bg-white flex items-center justify-center shrink-0 transition-all overflow-hidden ${disabled ? "cursor-not-allowed opacity-60" : "cursor-text"} ${isActive && !disabled ? "border-[2px] border-[#0000f4]" : "border-[1.5px] border-[#d9d9d9]"}`}
                                     >
                                         <SvgInput
                                             id={`${otpIdPrefix}-${i}`}
