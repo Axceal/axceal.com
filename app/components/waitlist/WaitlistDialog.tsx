@@ -180,7 +180,7 @@ function JoinDialog({
         <button
           type="button"
           onClick={onCancel}
-          className="bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full px-7 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-70 transition-opacity"
+          className="bg-[#f1f1f1] rounded-full px-7 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-70 transition-opacity"
         >
           <SvgText text="Wait" weight="600" height={16} className="text-[#ff0000]" />
         </button>
@@ -188,7 +188,7 @@ function JoinDialog({
         <button
           type="button"
           onClick={onCreate}
-          className="flex-1 bg-[#f1f1f1] border-[1.5px] border-[#d9d9d9] rounded-full px-6 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-90 transition-opacity"
+          className="flex-1 bg-[#f1f1f1] rounded-full px-6 py-4 cursor-pointer focus:outline-none focus-visible:outline-none flex items-center justify-center hover:opacity-90 transition-opacity"
         >
           <SvgText text="Create Account" weight="600" height={16} maxWidth={200} className="text-[#0000f4]" />
         </button>
